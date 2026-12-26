@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>吴昀璟 · Yunjing Wu | 技术预测 · 武汉大学</title>
+    <meta
+      name="description"
+      content="吴昀璟，武汉大学信息管理学院情报学博士研究生，研究方向为技术预测。Yunjing Wu, School of Information Management, Wuhan University."
+    />
+    <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --wine: #8a3343;
+  --ink: #202a35;
+  --sub: #52606a;
+  --line: #dddeda;
+  --paper: #fffefa;
+  --serif: Georgia, "Noto Serif CJK SC", Songti SC, SimSun, serif;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+  font:
+    16px/1.8 Arial,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.wrap {
+  width: min(1080px, 88%);
+  margin: auto;
+}
+button,
+a {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  padding: 0;
+}
+a:hover,
+button:hover,
+.active {
+  color: var(--wine);
+}
+header {
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+nav,
+.heading,
+.controls,
+.meta,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.bar {
+  height: 76px;
+}
+.brand {
+  font: bold 25px var(--serif);
+  letter-spacing: -0.8px;
+  margin-right: auto;
+}
+.brand:after {
+  content: ".";
+  color: var(--wine);
+}
+nav {
+  font-size: 15px;
+  gap: 28px;
+}
+nav a {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+nav .active {
+  border-color: var(--wine);
+}
+#lang {
+  font: bold 14px Arial;
+  border-left: 1px solid #ccc;
+  padding-left: 23px;
+  color: var(--wine);
+}
+#menu {
+  display: none;
+}
+main,
+section,
+footer {
+  scroll-margin-top: 76px;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: #f6f4ef;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.wave {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 38%;
+  z-index: -1;
+}
+.intro {
+  display: flex;
+  gap: 64px;
+  align-items: center;
+  padding: 64px 0 69px;
+}
+.photo {
+  width: 190px;
+  flex: none;
+  position: relative;
+}
+.photo:after {
+  content: "";
+  position: absolute;
+  inset: 10px -10px -10px 10px;
+  border: 1px solid #ad897d;
+  z-index: -1;
+}
+img {
+  display: block;
+  width: 100%;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: var(--serif);
+  line-height: 1.3;
+}
+h1 {
+  font-size: 50px;
+  letter-spacing: 0.04em;
+}
+h1 small {
+  color: var(--wine);
+  font: italic 32px Georgia;
+  margin-left: 20px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.role {
+  font-size: 18px;
+  margin: 14px 0 18px;
+  font-weight: 600;
+}
+.bio {
+  max-width: 625px;
+  line-height: 2;
+  color: #404951;
+}
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--wine);
+  margin-top: 20px;
+  font: 17px Georgia;
+}
+.email svg {
+  width: 20px;
+}
+section {
+  padding: 52px 0;
+  border-bottom: 1px solid var(--line);
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 27px;
+}
+h2 {
+  font-size: 29px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+h2:before {
+  content: "";
+  background: var(--wine);
+  height: 26px;
+  width: 4px;
+}
+h2 span {
+  font: italic 20px Georgia;
+  color: #787772;
+}
+.controls {
+  gap: 22px;
+  font-size: 15px;
+}
+.controls button {
+  border-bottom: 2px solid transparent;
+  padding: 4px 0;
+}
+.controls .active {
+  border-color: var(--wine);
+}
+.paper {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.paper:first-child {
+  padding-top: 4px;
+}
+.paper:last-child {
+  border: none;
+  padding-bottom: 8px;
+}
+.art {
+  width: 210px;
+  flex: none;
+  border-radius: 3px;
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.authors,
+.meta,
+.muted,
+.desc {
+  font-size: 15px;
+  color: var(--sub);
+  margin-top: 6px;
+}
+.authors strong {
+  color: var(--wine);
+}
+.meta {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.meta b {
+  color: var(--ink);
+}
+.actions {
+  margin-top: 9px;
+  gap: 18px;
+  color: var(--wine);
+  font:
+    15px Georgia,
+    serif;
+}
+select {
+  padding: 7px 10px;
+  font: 14px Arial;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid #bebcb7;
+  border-radius: 4px;
+  max-width: 100%;
+}
+.filters {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.more {
+  display: block;
+  margin: 25px auto 0;
+  color: var(--wine);
+  border-bottom: 1px solid;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.num {
+  color: var(--wine);
+  font: italic 28px Georgia;
+  margin-bottom: 10px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 170px auto;
+  padding: 16px 0;
+  gap: 8px;
+}
+.row + .row {
+  border-top: 1px solid #ebe9e5;
+}
+.year {
+  color: var(--wine);
+  font: 17px/1.65 Georgia;
+}
+.desc {
+  margin-top: 3px;
+}
+footer {
+  background: #252f39;
+  color: white;
+  padding: 44px 0;
+}
+footer .email,
+footer a:hover {
+  color: #fff;
+}
+footer p {
+  margin-top: 10px;
+  color: #d6d9dc;
+}
+footer a:last-child {
+  float: right;
+  margin-top: 14px;
+}
+dialog {
+  color: inherit;
+  background: var(--paper);
+  width: min(600px, 93%);
+  border: 0;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #14223166;
+}
+textarea {
+  width: 100%;
+  height: 235px;
+  margin: 15px 0;
+  padding: 12px;
+  font: 15px/1.6 monospace;
+}
+dialog button {
+  color: var(--wine);
+  margin-right: 20px;
+}
+:lang(en) .bio {
+  line-height: 1.7;
+  font-size: 17px;
+}
+@media (max-width: 1000px) {
+  nav {
+    gap: 14px;
+  }
+  .bar {
+    gap: 16px;
+  }
+  .intro {
+    gap: 40px;
+  }
+  .photo {
+    width: 160px;
+  }
+  .wave {
+    opacity: 0.5;
+  }
+}
+@media (max-width: 900px) {
+  .bar {
+    height: 62px;
+  }
+  #menu {
+    display: block;
+    font-size: 21px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 62px;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    padding: 20px;
+    box-shadow: 0 6px 12px #0001;
+  }
+  nav.open {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .row {
+    grid-template-columns: 142px auto;
+  }
+  .art {
+    width: 165px;
+  }
+  h2 span {
+    display: none;
+  }
+  .intro {
+    padding: 44px 0;
+  }
+  .paper {
+    gap: 20px;
+  }
+}
+@media (max-width: 650px) {
+  .intro {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 16px 25px;
+  }
+  .intro > div:last-child {
+    display: contents;
+  }
+  .photo {
+    width: 100px;
+    grid-row: 1/3;
+  }
+  .photo:after {
+    inset: 5px -5px -5px 5px;
+  }
+  h1 {
+    font-size: 32px;
+    align-self: end;
+  }
+  h1 small {
+    display: block;
+    margin: 5px 0 0;
+    font-size: 21px;
+  }
+  .role {
+    font-size: 14px;
+    align-self: start;
+    margin: 0;
+  }
+  .bio,
+  .intro .email {
+    grid-column: 1/-1;
+  }
+  .bio {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+  .email {
+    margin-top: 6px;
+  }
+  .wave {
+    width: 80%;
+    opacity: 0.35;
+  }
+  .heading {
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 23px;
+    gap: 10px;
+  }
+  .controls {
+    font-size: 14px;
+    gap: 14px;
+  }
+  .paper {
+    display: block;
+  }
+  .art {
+    width: 100%;
+    height: 112px;
+    margin-bottom: 14px;
+    object-fit: cover;
+  }
+  h3 {
+    font-size: 17px;
+  }
+  .row {
+    display: block;
+  }
+  .year {
+    margin-bottom: 5px;
+  }
+  section {
+    padding: 35px 0;
+  }
+  footer a:last-child {
+    display: block;
+    float: none;
+  }
+}
+@media (max-width: 650px) {
+  .sep {
+    display: none;
+  }
+  .degree {
+    display: block;
+  }
+}
+
+.catalog .hero,.catalog main section:not(#papers){display:none}
+.controls a,.bio strong{color:var(--wine)}
+.catalog #papers{min-height:85vh}
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home">Yunjing Wu</a>
+        <nav></nav>
+        <button id="lang"></button
+        ><button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </header>
+    <main id="home"></main>
+    <footer id="contact"></footer>
+    <script>// 每条论文依次为 年份、中文题名、英文译名、作者、期刊、卷期页、主题、配图编号、录用状态
+const papers = [
+  [
+    2026,
+    "技术需求弱信号感知模型研究——来自最速曲线思想的跨学科启示",
+    "Detecting weak signals of technology demand: Insights from the brachistochrone problem",
+    "余辉,吴昀璟,夏文蕾*",
+    "情报学报",
+    "45(4), 520–533",
+    0,
+    2,
+  ],
+  [
+    2026,
+    "“顺其自然”还是“防患未然”：绿色技术发展趋势感知、研判与预测研究",
+    "Let green technologies evolve or intervene early? Detecting, assessing and forecasting development trends",
+    "余辉,吴昀璟,夏文蕾*",
+    "现代情报",
+    "",
+    0,
+    1,
+    true,
+  ],
+  [
+    2026,
+    "基于文本图表征的 GAI 生成内容与原始语料的对比研究",
+    "Comparing generative AI content with source texts using text graph representations",
+    "黄炜,吴昀璟,余辉,等",
+    "情报杂志",
+    "45(2), 124–130, 175",
+    1,
+  ],
+  [
+    2025,
+    "“政府-市场-企业”三维视角下技术需求弱信号感知研究——以新能源汽车领域为例",
+    "Weak signals of technology demand across government, markets and firms: Evidence from new energy vehicles",
+    "余辉,吴昀璟,夏文蕾*,等",
+    "情报理论与实践",
+    "48(3), 106–116",
+    0,
+    3,
+  ],
+  [
+    2025,
+    "“知识—合作”网络视角下产业链技术发展态势分析——以新能源汽车产业为例",
+    "Tracing technological change in the new energy vehicle industry through knowledge and collaboration networks",
+    "余辉,周晶,吴昀璟,夏文蕾*,等",
+    "情报理论与实践",
+    "48(6), 113–122",
+    0,
+  ],
+  [
+    2025,
+    "基于生成式人工智能的技术需求预见方法研究——以新能源汽车技术为例",
+    "Anticipating technology demand with generative AI: A study of new energy vehicles",
+    "余辉,吴昀璟,夏文蕾,等",
+    "情报工程",
+    "11(5), 96–105",
+    0,
+    4,
+  ],
+  [
+    2025,
+    "数据资产化对企业新质生产力的影响研究——来自 A 股上市企业的经验数据",
+    "How turning data into assets affects new quality productive forces: Evidence from Chinese A-share firms",
+    "夏文蕾,吴昀璟,余辉*,等",
+    "图书情报工作",
+    "69(7), 28–41",
+    2,
+  ],
+  [
+    2025,
+    "生成式人工智能引发的网络舆情风险预警研究—基于引爆点理论分析",
+    "Early warning of online public opinion risks arising from generative AI: A tipping point perspective",
+    "黄炜,吴昀璟,余辉*,等",
+    "情报杂志",
+    "44(3), 98–106",
+    1,
+  ],
+  [
+    2024,
+    "基于文本匹配-组态优化的两阶段技术供需匹配方法研究",
+    "Matching technology supply with demand through text matching and configurational optimization",
+    "余辉,夏文蕾*,黄炜,吴昀璟,等",
+    "情报学报",
+    "43(3), 261–273",
+    0,
+  ],
+  [
+    2024,
+    "基于“开发-应用-风险”三维的数据资产评估与定价方法研究",
+    "Valuing and pricing data assets across development, application and risk",
+    "夏文蕾,吴昀璟,余辉,等",
+    "财会月刊",
+    "45(21), 89–95",
+    2,
+  ],
+  [
+    2024,
+    "生成式人工智能技术在实验教学中的应用——以数据科学实验为例",
+    "Generative AI in laboratory teaching: A case study in data science",
+    "黄炜,吴昀璟,余辉*,等",
+    "实验室研究与探索",
+    "43(9), 122–128, 154",
+    1,
+  ],
+];
+const topics = [
+  [
+    "技术需求与技术预测",
+    "Technology demand and forecasting",
+    "如何从政策、市场与企业信息中发现技术需求的早期信号？我关注这些信号随时间的变化，以及它们对技术发展和替代的预测价值。",
+    "I study how early signals of technology demand emerge in policy, market and firm data, and what they reveal about technological change and substitution.",
+  ],
+  [
+    "生成式人工智能与信息传播",
+    "Generative AI and information diffusion",
+    "利用文本图表征比较生成内容与原始语料，考察生成式人工智能如何影响网络舆情传播与风险预警。",
+    "I use text graphs to compare AI-generated content with source material and study how generative AI affects the spread of online opinion and early risk detection.",
+  ],
+  [
+    "数据资产与企业创新",
+    "Data assets and innovation",
+    "研究数据资产的评估与定价方法，并利用上市公司数据分析数据资产化与企业生产力之间的关系。",
+    "I study the valuation and pricing of data assets and use listed company data to examine their relationship with firm productivity.",
+  ],
+];
+const projects = [
+  [
+    "72404081",
+    "科技竞争态势下技术需求弱信号感知研究",
+    "Detecting weak signals of technology demand amid technological competition",
+    "国家自然科学基金青年项目",
+    "National Natural Science Foundation of China · Young Scientists Fund",
+  ],
+  [
+    "24YJC630239",
+    "数据要素驱动视角下数据资产的确认计量、信息披露及经济后果研究",
+    "Recognition, measurement, disclosure and economic consequences of data assets",
+    "教育部人文社科青年项目",
+    "Ministry of Education · Humanities and Social Sciences Youth Project",
+  ],
+  [
+    "22Q046",
+    "多维数据融合下面向技术需求的技术成果智能匹配机制",
+    "Matching research outcomes with technology needs using multidimensional data integration",
+    "湖北省教育厅哲学社会科学青年项目",
+    "Hubei Provincial Department of Education · Philosophy and Social Sciences Youth Project",
+  ],
+  [
+    "XJ2022004501",
+    "复杂环境下技术需求分析方法与供需匹配模式研究",
+    "Analyzing technology demand and matching supply with demand in complex environments",
+    "湖北工业大学高层次人才科研启动基金",
+    "Hubei University of Technology · Research Start-up Fund",
+  ],
+];
+const education = [
+  [
+    "2026 —",
+    "武汉大学",
+    "Wuhan University",
+    "情报学 · 博士在读　导师：李纲",
+    "PhD student in Information Science · Advisor: Gang Li",
+  ],
+  [
+    "2023 — 2026",
+    "湖北工业大学",
+    "Hubei University of Technology",
+    "管理科学与工程 · 硕士　导师：黄炜，副导师：余辉",
+    "Master’s in Management Science and Engineering · Advisor: Wei Huang, co-advisor: Hui Yu",
+  ],
+  [
+    "2018 — 2022",
+    "湖北工业大学",
+    "Hubei University of Technology",
+    "信息管理与信息系统 · 管理学学士",
+    "Bachelor of Management in Information Management and Information Systems",
+  ],
+];
+const awards = [
+  [
+    "2023 — 2025",
+    "《图书情报工作》优秀论文 Top 10",
+    "Top 10 Outstanding Papers, Library and Information Service",
+  ],
+  [
+    "2025",
+    "湖北工业大学硕士研究生国家奖学金",
+    "National Scholarship for Master’s Students, Hubei University of Technology",
+  ],
+  [
+    "2025",
+    "湖北工业大学硕士研究生学业一等奖学金",
+    "First-Class Academic Scholarship for Master’s Students, Hubei University of Technology",
+  ],
+  [
+    "2025",
+    "AI 赋能的知识管理与知识服务学术研讨会二等论文",
+    "Second Prize, Symposium on AI-Empowered Knowledge Management and Knowledge Services",
+    "《技术需求弱信号感知模型研究——来自最速曲线思想的跨学科启示》",
+    papers[0][2],
+  ],
+  [
+    "2025",
+    "湖北工业大学经济与管理学院优秀共青团员",
+    "Outstanding Communist Youth League Member, School of Economics and Management, Hubei University of Technology",
+  ],
+  [
+    "2024",
+    "湖北工业大学硕士研究生学业二等奖学金",
+    "Second-Class Academic Scholarship for Master’s Students, Hubei University of Technology",
+  ],
+  [
+    "2024",
+    "数智时代知识管理与服务理论、方法战略学术研究会一等论文",
+    "First Prize, Symposium on Knowledge Management and Services in the Digital Intelligence Era",
+    "《数据资产化对企业新质生产力的影响研究——来自 A 股上市企业的经验数据》",
+    papers[6][2],
+  ],
+  [
+    "2023",
+    "湖北工业大学硕士研究生学业一等奖学金",
+    "First-Class Academic Scholarship for Master’s Students, Hubei University of Technology",
+  ],
+  [
+    "2020",
+    "第六届中国国际“互联网+”大学生创新创业大赛国家级铜奖",
+    "National Bronze Award, 6th China International College Students’ Internet Plus Innovation and Entrepreneurship Competition",
+  ],
+];
+const focusAreas = [
+  [
+    "技术需求预见",
+    "Anticipating technology demand",
+    "以新能源汽车为例，比较政策、市场与企业信息中的微弱变化，识别尚未形成广泛共识的技术需求。",
+    "Using new energy vehicles as a case, I compare subtle changes in policy, market and firm data to identify emerging technology needs.",
+  ],
+  [
+    "技术发展趋势预测",
+    "Forecasting technology trends",
+    "以绿色技术为例，识别技术生命周期中的关键节点，分析不同发展路径，研判何时需要干预。",
+    "I study turning points in green technology life cycles and compare development paths to assess when intervention may be useful.",
+  ],
+  [
+    "技术替代预测",
+    "Forecasting technology substitution",
+    "从专利中识别能够实现相同功效的技术，比较其发展轨迹，探索影响技术替代的条件。",
+    "I compare patent trajectories for technologies that serve similar functions to explore the conditions under which one may replace another.",
+  ],
+];
+</script>
+    <script>const $ = (s) => document.querySelector(s),
+  seq = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+let en = false,
+  all = false,
+  year = "",
+  topic = "";
+const t = (a, b) => (en ? b : a);
+const mail =
+  '<a class="email" href="mailto:2026101040035@whu.edu.cn"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="M2 3l10 7 10-7"/></svg>2026101040035@whu.edu.cn</a>';
+const wave =
+  '<svg class="wave" aria-hidden="true" viewBox="0 0 520 300" fill="none" stroke="#a77768" stroke-opacity=".26">' +
+  seq(
+    32,
+    (i) =>
+      '<path d="M0 ' +
+      (325 - i) +
+      " Q155 " +
+      (320 - i * 6) +
+      " 270 " +
+      (250 - i * 2) +
+      " T540 " +
+      (10 + i * 8) +
+      '"/>',
+  ) +
+  "</svg>";
+function art(n) {
+  let [bg, c, d] = [
+    ["#f1e6de", "#963f3c", "#c19366"],
+    ["#dfece7", "#21695e", "#98aa68"],
+    ["#e4eaf1", "#365987", "#ae7046"],
+    ["#eee8da", "#77523d", "#b18543"],
+  ][n - 1];
+  const dot = (x, y, r, color) =>
+    '<circle cx="' +
+    x +
+    '" cy="' +
+    y +
+    '" r="' +
+    r +
+    '" fill="' +
+    color +
+    '"/>';
+  let g = "";
+  if (n === 1)
+    g =
+      seq(
+        16,
+        (i) =>
+          '<path d="M24 21 Q' +
+          (30 + i * 8) +
+          " " +
+          (143 - i * 8) +
+          ' 188 104" stroke="' +
+          c +
+          '" opacity=".48"/>',
+      ) +
+      '<path d="M24 21 Q30 143 188 104" stroke="' +
+      c +
+      '" stroke-width="2.6"/>' +
+      dot(24, 21, 4, c) +
+      dot(188, 104, 4, c) +
+      dot(65, 101, 5, d);
+  if (n === 2)
+    g =
+      seq(
+        11,
+        (i) =>
+          '<path d="M-5 ' +
+          (130 - i * 4) +
+          " C100 " +
+          (130 - i * 4) +
+          " 90 " +
+          (35 - i * 2) +
+          " 220 " +
+          (35 - i * 2) +
+          '" stroke="' +
+          c +
+          '" opacity=".7"/>',
+      ) +
+      '<path d="M-5 100Q100 90 214 0" stroke="' +
+      d +
+      '" stroke-width="2"/>' +
+      dot(119, 59, 5, c);
+  if (n === 3) {
+    let pts = Array.from({ length: 26 }, (_, i) => [
+      16 + ((i * 67) % 179),
+      16 + ((i * i * 29 + 7 * i) % 102),
+    ]);
+    pts.forEach(([x, y], i) =>
+      pts.slice(i + 1).forEach(([a, b]) => {
+        if (Math.hypot(x - a, y - b) < 57)
+          g +=
+            '<path d="M' +
+            x +
+            " " +
+            y +
+            "L" +
+            a +
+            " " +
+            b +
+            '" stroke="' +
+            c +
+            '" opacity=".45"/>';
+      }),
+    );
+    g += pts.map(([x, y], i) => dot(x, y, 2 + (i % 4), i % 5 ? c : d)).join("");
+  }
+  if (n === 4)
+    g =
+      seq(
+        13,
+        (i) =>
+          '<rect x="' +
+          (16 + 14 * i) +
+          '" y="' +
+          (108 - i * 7 + 12 * Math.sin(i)) +
+          '" width="9" height="120" fill="' +
+          (i % 3 ? c : d) +
+          '" opacity=".7"/>',
+      ) +
+      '<path d="M0 111 Q142 87 213 5" stroke="' +
+      c +
+      '" stroke-width="2"/>';
+  return (
+    '<svg aria-hidden="true" class="art" viewBox="0 0 210 134" preserveAspectRatio="xMidYMid slice" fill="none"><rect width="210" height="134" fill="' +
+    bg +
+    '"/>' +
+    g +
+    "</svg>"
+  );
+}
+const names = {
+  余辉: "Hui Yu",
+  吴昀璟: "Yunjing Wu",
+  夏文蕾: "Wenlei Xia",
+  黄炜: "Wei Huang",
+  周晶: "Jing Zhou",
+  等: "et al.",
+};
+function draw() {
+  document.documentElement.lang = t("zh-CN", "en");
+  $("#lang").textContent = t("EN", "中文");
+  let nav = [
+    ["home", "首页", "Home"],
+    ["papers", "学术论文", "Publications"],
+    ["research", "研究", "Research"],
+    ["projects", "项目", "Projects"],
+    ["education", "教育", "Education"],
+    ["awards", "荣誉", "Honors"],
+    ["contact", "联系", "Contact"],
+  ];
+  $("nav").innerHTML = nav
+    .map(([id, a, b]) => '<a href="#' + id + '">' + t(a, b) + "</a>")
+    .join("");
+  let section = (id, a, b, body) =>
+    '<section id="' +
+    id +
+    '"><div class="heading"><h2>' +
+    t(a + "<span>" + b + "</span>", b) +
+    "</h2></div>" +
+    body +
+    "</section>";
+  let rows = (list) =>
+    list
+      .map(
+        ([y, a, b, c, d]) =>
+          '<div class="row"><div class="year">' +
+          y +
+          (y === "2026 —" ? t(" 至今", " Present") : "") +
+          "</div><div><h3>" +
+          t(a, b) +
+          "</h3>" +
+          (c ? '<p class="desc">' + t(c, d) + "</p>" : "") +
+          "</div></div>",
+      )
+      .join("");
+  $("main").innerHTML =
+    '<div class="hero">' +
+    wave +
+    '<div class="wrap intro"><div class="photo"><img src="data:image/jpeg;base64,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" alt="吴昀璟 · Yunjing Wu"></div><div><h1>' +
+    t("吴昀璟<small>Yunjing Wu</small>", "Yunjing Wu<small>吴昀璟</small>") +
+    '</h1><p class="role">' +
+    t(
+      '武汉大学信息管理学院<span class="sep"> · </span><span class="degree">情报学博士研究生</span>',
+      "PhD Student in Information Science · School of Information Management, Wuhan University",
+    ) +
+    '</p><p class="bio">' +
+    t(
+      "我的研究方向是<strong>技术预测</strong>。我从政策、市场和企业信息中识别技术需求的早期信号，结合专利数据研判技术发展趋势，探索新技术在什么条件下可能替代既有技术。",
+      "My research focuses on <strong>technology forecasting</strong>. I identify early signals of technology demand in policy, market and firm data. I also use patent data to trace technological change and study when new technologies may replace existing ones.",
+    ) +
+    "</p>" +
+    mail +
+    '</div></div></div><div class="wrap"><section id="papers"></section>' +
+    section(
+      "research",
+      "技术预测研究",
+      "Technology forecasting",
+      '<div class="grid">' +
+        focusAreas
+          .map(
+            ([a, b, c, d], i) =>
+              '<div><div class="num">0' +
+              (i + 1) +
+              "</div><h3>" +
+              t(a, b) +
+              '</h3><p class="desc">' +
+              t(c, d) +
+              "</p></div>",
+          )
+          .join("") +
+        "</div>",
+    ) +
+    section(
+      "projects",
+      "相关项目（参与）",
+      "Research projects as a participant",
+      rows(projects.filter((p) => p[0] === "72404081")),
+    ) +
+    section("education", "教育经历", "Education", rows(education)) +
+    section(
+      "awards",
+      "获奖及荣誉",
+      "Honors and awards",
+      rows(awards),
+    ) +
+    '</div><dialog><h3>引用 · BibTeX</h3><textarea readonly aria-label="BibTeX"></textarea><button id="copy">' +
+    t("复制", "Copy") +
+    '</button><button onclick="this.parentNode.close()">' +
+    t("关闭", "Close") +
+    "</button></dialog>";
+  $("footer").innerHTML =
+    '<div class="wrap"><h2>' +
+    t("联系我", "Contact") +
+    "</h2><p>" +
+    t(
+      "吴昀璟 · 武汉大学信息管理学院 · 中国武汉",
+      "Yunjing Wu · School of Information Management, Wuhan University · Wuhan, China",
+    ) +
+    "</p>" +
+    mail +
+    '<a href="#home">' +
+    t("回到顶部", "Back to top") +
+    " ↑</a></div>";
+  render();
+  highlight();
+}
+function switchList(v) {
+  location.hash = v ? "papers" : "featured";
+}
+function route() {
+  all = location.hash === "#papers";
+  year = topic = "";
+  render();
+  const target = document.getElementById(location.hash.slice(1)) || $("#home");
+  target.scrollIntoView();
+  highlight();
+}
+window.addEventListener("hashchange", route);
+function render() {
+  document.body.classList.toggle("catalog", all);
+  $("#papers, #featured").id = all ? "papers" : "featured";
+  let list = all
+    ? papers.filter((p) => (!year || year == p[0]) && (!topic || topic == p[6]))
+    : papers.filter((p) => p[6] === 0 && p[7]).sort((a, b) => a[7] - b[7]);
+  const options = (arr, v) =>
+    arr
+      .map(
+        ([id, label]) =>
+          '<option value="' +
+          id +
+          '" ' +
+          (id == v ? "selected" : "") +
+          ">" +
+          label +
+          "</option>",
+      )
+      .join("");
+  let filters =
+    '<div class="filters"><select aria-label="Year" onchange="year=this.value;render()">' +
+    options(
+      [
+        ["", t("全部年份", "All years")],
+        ...[...new Set(papers.map((p) => p[0]))].map((y) => [y, y]),
+      ],
+      year,
+    ) +
+    '</select><select aria-label="Topic" onchange="topic=this.value;render()">' +
+    options(
+      [
+        ["", t("全部方向", "All topics")],
+        ...topics.map(([a, b], i) => [String(i), t(a, b)]),
+      ],
+      topic,
+    ) +
+    "</select><span>" +
+    list.length +
+    t(" 篇", " results") +
+    "</span></div>";
+  $("#papers, #featured").innerHTML =
+    '<div class="heading"><h2>' +
+    (all
+      ? t("学术论文<span>Publications</span>", "Publications")
+      : t(
+          "技术预测代表作<span>Selected publications</span>",
+          "Selected publications",
+        )) +
+    '</h2><div class="controls">' +
+    (all
+      ? '<a href="#home">← ' + t("返回首页", "Home") + "</a>"
+      : '<a href="#papers">' +
+        t("全部论文", "All papers") +
+        " (" +
+        papers.length +
+        ") →</a>") +
+    "</div></div>" +
+    (all ? filters : "") +
+    "<div>" +
+    list
+      .map((p) => {
+        let [y, a, b, authors, j, v, k, n, accepted] = p;
+        return (
+          '<article class="paper">' +
+          (!all ? art(n === 1 ? 2 : n === 2 ? 1 : n) : "") +
+          "<div><h3>" +
+          t(a, b) +
+          "</h3>" +
+          (en ? '<p class="muted" lang="zh">' + a + "</p>" : "") +
+          '<p class="authors">' +
+          authors
+            .split(",")
+            .map((s) => {
+              let x = s.replace("*", ""),
+                z = t(x, names[x] || x);
+              return (
+                (x === "吴昀璟" ? "<strong>" + z + "</strong>" : z) +
+                (s.includes("*") ? "*" : "")
+              );
+            })
+            .join(t("，", ", ")) +
+          '</p><div class="meta"><b>' +
+          j +
+          "</b> · " +
+          y +
+          " " +
+          (accepted ? t("（已录用）", "(Accepted)") : v) +
+          '</div><div class="actions"><a target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=' +
+          encodeURIComponent(a) +
+          '">' +
+          t("学术检索", "Scholar") +
+          ' ↗</a><button onclick="cite(' +
+          papers.indexOf(p) +
+          ')">BibTeX</button></div></div></article>'
+        );
+      })
+      .join("") +
+    '</div><p class="muted">' +
+    t(
+      "* 通信作者。",
+      "* Corresponding author. English titles are translations. ",
+    ) +
+    (!all ? t("配图为主题示意。", "Illustrations are conceptual.") : "") +
+    "</p>" +
+    (!all
+      ? '<button class="more" onclick="switchList(true)">' +
+        t("查看全部论文", "All publications") +
+        " →</button>"
+      : "");
+}
+function cite(i) {
+  let [y, a, b, authors, j, v] = papers[i],
+    m = v.match(/(\d+)\((\d+)\), (.*)/);
+  let box = $("textarea");
+  box.value =
+    "@article{Wu" +
+    y +
+    "_" +
+    (i + 1) +
+    ",\n  title = {" +
+    a +
+    "},\n  author = {" +
+    authors
+      .replaceAll("*", "")
+      .replace("等", "others")
+      .split(",")
+      .join(" and ") +
+    "},\n  journal = {" +
+    j +
+    "},\n  year = {" +
+    y +
+    "},\n  " +
+    (m
+      ? "volume = {" +
+        m[1] +
+        "},\n  number = {" +
+        m[2] +
+        "},\n  pages = {" +
+        m[3].replaceAll("–", "--") +
+        "}"
+      : "note = {已录用}") +
+    "\n}";
+  $("dialog").showModal();
+  let btn = $("#copy");
+  btn.textContent = t("复制", "Copy");
+  btn.onclick = async () => {
+    box.select();
+    try {
+      await navigator.clipboard.writeText(box.value);
+      btn.textContent = t("已复制", "Copied");
+    } catch {
+      btn.textContent = t("请按 Ctrl+C 复制", "Press Ctrl+C");
+    }
+  };
+}
+function highlight() {
+  let id = "home";
+  document.querySelectorAll("section,footer").forEach((e) => {
+    if (e.getBoundingClientRect().top <= 110) id = e.id;
+  });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 3)
+    id = "contact";
+  if (all) id = "papers";
+  else if (id === "featured") id = "home";
+  document
+    .querySelectorAll("nav a")
+    .forEach((a) => a.classList.toggle("active", a.hash === "#" + id));
+}
+window.addEventListener("scroll", highlight);
+$("#lang").onclick = () => {
+  let a = $("nav .active");
+  en = !en;
+  draw();
+  if (a && a.hash !== "#home") $(a.hash).scrollIntoView();
+};
+$("#menu").onclick = () =>
+  $("#menu").setAttribute("aria-expanded", $("nav").classList.toggle("open"));
+$("nav").onclick = () => {
+  $("nav").classList.remove("open");
+  $("#menu").setAttribute("aria-expanded", "false");
+};
+draw();
+route();
+</script>
+  </body>
+</html>
